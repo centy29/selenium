@@ -1,20 +1,34 @@
 package pageEvents;
 
-import base.BaseTest;
+import org.openqa.selenium.WebDriver;
 import pageObjects.homePageElements;
+import utils.ElementFetch;
 
-public class homePageEvents extends BaseTest{
+public class homePageEvents {
+    private WebDriver driver;
+    private homePageElements elements;
+    private ElementFetch elementFetch;
 
-    public void Verify_that_home_page_is_visible_successfully(){
-        logger.info("Verify that home page is visible successfully");
-        assertElementIsDisplayed(homePageElements.navHome);
-
+    public homePageEvents(WebDriver driver) {
+        this.driver = driver;
+        this.elements = new homePageElements(driver);
+        this.elementFetch = new ElementFetch(driver);
     }
 
-    public void Click_on_Signup_Login_button(){
-        logger.info("Click on 'Signup / Login' button");
-        click(homePageElements.navSignupLogin);
+    public boolean isHomePageVisible() {
+        return elementFetch.isElementDisplayed(elements.homePageLogo);
     }
 
+    public void clickSignupLogin() {
+        elementFetch.click(elements.signupLoginLink);
+    }
+
+    public boolean isLoggedInAs(String username) {
+        String text = elementFetch.getText(elements.loggedInAsLabel);
+        return text.contains("Logged in as " + username);
+    }
+
+    public void clickDeleteAccount() {
+        elementFetch.click(elements.deleteAccountLink);
+    }
 }
-

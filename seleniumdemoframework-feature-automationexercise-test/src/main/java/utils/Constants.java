@@ -1,7 +1,5 @@
 package utils;
 
-public interface Constants {
-	
-	String url = "https://automationexercise.com/";
-
+public class Constants {
+    public static final String BASE_URL = "http://automationexercise.com";
 }
